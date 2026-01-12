@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SIJUKI - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <img src="logo.png" class="logo">
+    <h2>SIJUKI</h2>
+    <p class="subtitle">
+        Sistem Informasi Jujur & Islami<br>
+        Pembelajaran Tentang Surga
+    </p>
+
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Masukkan username">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Masukkan password">
+
+    <button onclick="login()">Login</button>
+</div>
+<script>
+const users = [
+    { username: "juki", password: "juki23" },
+    { username: "iza", password: "iza" },
+    { username: "ubi", password: "ubi" }
+];
+
+function login() {
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+
+    let validUser = users.find(user => 
+        user.username === u && user.password === p
+    );
+
+    if (validUser) {
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Username atau Password salah!");
+    }
+}
+</script>
+
+</body>
+</html>
